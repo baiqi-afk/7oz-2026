@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#efecf8">
+  <meta name="description" content="7oz 的音乐现场 2026 年度演唱报告：371 次演唱、235 首歌，谢谢你把这一年唱的这么好听。">
+  <meta property="og:title" content="7oz 的音乐现场 · 2026 年度演唱报告">
+  <meta property="og:description" content="谢谢你把这一年唱的这么好听。">
+  <meta property="og:type" content="website">
+  <title>7oz 的音乐现场 · 2026 年度演唱报告</title>
+  <style>
+    :root {
+      --bg: #efecf8;
+      --surface: #e9e5f4;
+      --surface-strong: #dfd9ee;
+      --ink: #4e495b;
+      --muted: #807a8d;
+      --line: rgba(78, 73, 91, 0.16);
+      --soft-line: rgba(78, 73, 91, 0.07);
+      --accent: #83ad97;
+      --accent-soft: #a6c9b7;
+      --highlight: #a495c8;
+      --cream: #fbf9ff;
+      --shadow: rgba(67, 57, 88, 0.16);
+      --display: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --body: "PingFang SC", "Microsoft YaHei", sans-serif;
+      --serif: "Songti SC", "STSong", serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+      transition: color 0.4s ease, background 0.4s ease;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--highlight);
+      outline-offset: 4px;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 12px;
+      left: 12px;
+      padding: 10px 16px;
+      color: var(--bg);
+      background: var(--ink);
+      border-radius: 999px;
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 30;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px clamp(20px, 4vw, 64px);
+      pointer-events: none;
+    }
+
+    .brand,
+    .topbar-actions {
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font-size: 10px;
+      letter-spacing: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-button {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 76%, transparent);
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .music-button:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+    }
+
+    .music-button:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .music-button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .equalizer {
+      height: 15px;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .equalizer i {
+      width: 2px;
+      height: 5px;
+      display: block;
+      background: currentColor;
+      transform-origin: bottom;
+    }
+
+    .music-button[aria-pressed="true"] .equalizer i {
+      animation: equalize 0.7s ease-in-out infinite alternate;
+    }
+
+    .music-button[aria-pressed="true"] .equalizer i:nth-child(2) {
+      animation-delay: -0.45s;
+    }
+
+    .music-button[aria-pressed="true"] .equalizer i:nth-child(3) {
+      animation-delay: -0.2s;
+    }
+
+    @keyframes equalize {
+      to { height: 15px; }
+    }
+
+    #report {
+      height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-snap-type: y proximity;
+      scrollbar-width: none;
+    }
+
+    #report::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      --slide-bg: var(--bg);
+      position: relative;
+      min-height: 100dvh;
+      display: grid;
+      align-items: center;
+      padding: 104px clamp(24px, 6vw, 96px) 92px;
+      overflow: hidden;
+      isolation: isolate;
+      scroll-snap-align: start;
+      background: var(--slide-bg);
+    }
+
+    .slide:nth-child(even) {
+      --slide-bg: var(--surface);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 18% 16%, var(--soft-line), transparent 42%);
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 55vw;
+      height: 55vw;
+      right: -22vw;
+      top: -25vw;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6vw var(--soft-line), 0 0 0 12vw var(--soft-line);
+      pointer-events: none;
+    }
+
+    .slide-inner {
+      width: min(1160px, 100%);
+      margin: auto;
+      position: relative;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      text-wrap: pretty;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+      font-family: var(--display);
+    }
+
+    h2 {
+      max-width: 850px;
+      margin-bottom: 18px;
+      font-size: clamp(38px, 5.6vw, 76px);
+      line-height: 1.06;
+      letter-spacing: -0.055em;
+    }
+
+    .section-intro {
+      max-width: 640px;
+      margin: 0 0 40px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.5vw, 18px);
+      line-height: 1.8;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    }
+
+    .is-active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .is-active .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .is-active .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .is-active .reveal:nth-child(4) { transition-delay: 0.24s; }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+      align-items: center;
+      gap: clamp(30px, 6vw, 90px);
+    }
+
+    .cover-year {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(82px, 12vw, 164px);
+      font-weight: 900;
+      line-height: 0.82;
+      letter-spacing: -0.09em;
+    }
+
+    .cover-title {
+      margin: 20px 0 12px;
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 1.06;
+      letter-spacing: -0.055em;
+    }
+
+    .cover-subtitle {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: clamp(16px, 1.7vw, 21px);
+      letter-spacing: 0.12em;
+    }
+
+    .cover-quote {
+      max-width: 550px;
+      margin: 0 0 28px;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .cover-actions,
+    .final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .primary-button,
+    .secondary-button {
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .primary-button {
+      border: 1px solid var(--ink);
+      color: var(--bg);
+      background: var(--ink);
+      box-shadow: 0 10px 30px var(--shadow);
+    }
+
+    .secondary-button {
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .primary-button:hover,
+    .secondary-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px var(--shadow);
+    }
+
+    .primary-button:active,
+    .secondary-button:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .cover-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat-number {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(26px, 3vw, 42px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .record-visual {
+      position: relative;
+      min-height: 500px;
+      display: grid;
+      place-items: center;
+    }
+
+    .record {
+      position: relative;
+      width: min(34vw, 430px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, var(--ink) 0 2px, var(--surface-strong) 3px 6px);
+      box-shadow: 24px 30px 0 var(--soft-line), 0 30px 70px var(--shadow);
+      animation: spin 26s linear infinite;
+    }
+
+    .record::before {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .record-avatar {
+      position: relative;
+      z-index: 2;
+      width: 52%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid var(--cream);
+      box-shadow: 0 10px 26px var(--shadow);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-note {
+      position: absolute;
+      z-index: 4;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px var(--shadow);
+    }
+
+    .orbit-note.one { top: 12%; right: -2%; transform: rotate(6deg); }
+    .orbit-note.two { bottom: 15%; left: -5%; transform: rotate(-7deg); }
+
+    .comparison-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .multiplier {
+      flex: none;
+      font-family: var(--display);
+      font-size: clamp(84px, 12vw, 164px);
+      font-weight: 900;
+      line-height: 0.78;
+      letter-spacing: -0.09em;
+      color: var(--highlight);
+    }
+
+    .comparison-list {
+      display: grid;
+      gap: 26px;
+      margin-top: 48px;
+    }
+
+    .comparison-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 150px;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .comparison-label {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .comparison-track {
+      display: grid;
+      gap: 8px;
+    }
+
+    .comparison-line {
+      height: 16px;
+      border-radius: 999px;
+      background: var(--soft-line);
+      overflow: hidden;
+    }
+
+    .comparison-line i,
+    .rank-bar i,
+    .artist-bar i {
+      display: block;
+      width: var(--value);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.2s var(--ease);
+    }
+
+    .comparison-line.now i {
+      background: var(--highlight);
+    }
+
+    .is-active .comparison-line i,
+    .is-active .rank-bar i,
+    .is-active .artist-bar i {
+      transform: scaleX(1);
+    }
+
+    .comparison-values {
+      text-align: right;
+      font-family: var(--display);
+    }
+
+    .comparison-values strong {
+      display: block;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+
+    .comparison-values small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .song-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.85fr) minmax(420px, 1.15fr);
+      gap: clamp(40px, 7vw, 90px);
+      align-items: end;
+    }
+
+    .top-song {
+      position: relative;
+      min-height: 450px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 50% 50% 24px 24px;
+      background: var(--surface-strong);
+      overflow: hidden;
+    }
+
+    .top-song::after {
+      content: "01";
+      position: absolute;
+      right: -12px;
+      bottom: -45px;
+      color: var(--soft-line);
+      font-family: var(--display);
+      font-size: 240px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .top-song-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+
+    .top-song h3 {
+      position: relative;
+      z-index: 1;
+      margin: auto 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(50px, 6vw, 82px);
+      line-height: 1.05;
+      letter-spacing: -0.06em;
+    }
+
+    .top-song-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 24px;
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .rank-list {
+      display: grid;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rank-item {
+      display: grid;
+      grid-template-columns: 30px 110px 1fr 52px;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .rank-index {
+      color: var(--muted);
+      font-family: var(--display);
+      font-size: 12px;
+    }
+
+    .rank-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .rank-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--soft-line);
+      overflow: hidden;
+    }
+
+    .rank-count {
+      text-align: right;
+      font-family: var(--display);
+      font-size: 13px;
+    }
+
+    .songs-page {
+      max-width: 980px;
+    }
+
+    .songs-page .rank-list {
+      max-width: 900px;
+      gap: 14px;
+    }
+
+    .rank-note {
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .artist-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(50px, 8vw, 110px);
+      align-items: center;
+      margin-top: 34px;
+    }
+
+    .big-number {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(110px, 17vw, 220px);
+      font-weight: 900;
+      line-height: 0.8;
+      letter-spacing: -0.09em;
+    }
+
+    .big-number-label {
+      margin: 24px 0 34px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .artist-note {
+      max-width: 400px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .artist-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .artist-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 52px;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .artist-name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .artist-bar {
+      height: 20px;
+      border-radius: 999px;
+      background: var(--soft-line);
+      overflow: hidden;
+    }
+
+    .artist-row:first-child .artist-bar i {
+      background: var(--highlight);
+    }
+
+    .artist-count {
+      text-align: right;
+      font-family: var(--display);
+      font-size: 13px;
+    }
+
+    .month-summary {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin: 30px 0 0;
+    }
+
+    .month-summary strong {
+      font-family: var(--display);
+      font-size: 42px;
+      letter-spacing: -0.05em;
+    }
+
+    .month-summary span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .month-chart {
+      height: min(43vh, 390px);
+      min-height: 260px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: end;
+      gap: clamp(7px, 1.4vw, 18px);
+      padding: 30px 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .month-item {
+      height: 100%;
+      display: grid;
+      grid-template-rows: 28px 1fr 30px;
+      align-items: end;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .month-value {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .month-bar-wrap {
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .month-bar {
+      width: min(100%, 52px);
+      height: var(--height);
+      min-height: 4px;
+      border-radius: 999px 999px 0 0;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 1s var(--ease);
+    }
+
+    .month-item.highlight .month-bar {
+      background: var(--highlight);
+    }
+
+    .is-active .month-bar {
+      transform: scaleY(1);
+    }
+
+    .month-item:nth-child(2) .month-bar { transition-delay: 0.04s; }
+    .month-item:nth-child(3) .month-bar { transition-delay: 0.08s; }
+    .month-item:nth-child(4) .month-bar { transition-delay: 0.12s; }
+    .month-item:nth-child(5) .month-bar { transition-delay: 0.16s; }
+    .month-item:nth-child(6) .month-bar { transition-delay: 0.2s; }
+    .month-item:nth-child(7) .month-bar { transition-delay: 0.24s; }
+    .month-item:nth-child(8) .month-bar { transition-delay: 0.28s; }
+    .month-item:nth-child(9) .month-bar { transition-delay: 0.32s; }
+    .month-item:nth-child(10) .month-bar { transition-delay: 0.36s; }
+    .month-item:nth-child(11) .month-bar { transition-delay: 0.4s; }
+    .month-item:nth-child(12) .month-bar { transition-delay: 0.44s; }
+
+    .month-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .scene-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 850px;
+      margin: 30px auto 0;
+    }
+
+    .week-page {
+      max-width: 1000px;
+    }
+
+    .donut-wrap {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .donut {
+      position: relative;
+      width: min(22vw, 250px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--accent) 0 61%,
+        var(--accent-soft) 61% 79%,
+        var(--highlight) 79% 94%,
+        color-mix(in srgb, var(--highlight) 60%, var(--bg)) 94% 97%,
+        color-mix(in srgb, var(--accent-soft) 65%, var(--bg)) 97% 98%,
+        color-mix(in srgb, var(--accent) 60%, var(--bg)) 98% 99%,
+        var(--soft-line) 99% 100%
+      );
+      transform: rotate(-90deg) scale(0.7);
+      opacity: 0;
+      transition: transform 1.1s var(--ease), opacity 0.8s ease;
+    }
+
+    .is-active .donut {
+      transform: rotate(-90deg) scale(1);
+      opacity: 1;
+    }
+
+    .donut::after {
+      content: "";
+      position: absolute;
+      inset: 22%;
+      border-radius: 50%;
+      background: var(--surface);
+    }
+
+    .donut-center {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      transform: rotate(90deg);
+      font-family: var(--display);
+    }
+
+    .donut-center strong {
+      display: block;
+      font-size: 34px;
+      letter-spacing: -0.05em;
+    }
+
+    .donut-center span {
+      font-size: 12px;
+    }
+
+    .scene-legend {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .scene-legend li {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--soft-line);
+      font-size: 13px;
+    }
+
+    .scene-legend span:last-child {
+      font-family: var(--display);
+      font-weight: 800;
+    }
+
+    .week-chart {
+      height: 310px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      align-items: end;
+      gap: 12px;
+      padding-top: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .week-item {
+      height: 100%;
+      display: grid;
+      grid-template-rows: 28px 1fr 34px;
+      align-items: end;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .week-value {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .week-bar-wrap {
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .week-bar {
+      width: min(100%, 46px);
+      height: var(--height);
+      border-radius: 999px 999px 0 0;
+      background: var(--accent-soft);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 1s var(--ease);
+    }
+
+    .week-item.highlight .week-bar {
+      background: var(--highlight);
+    }
+
+    .is-active .week-bar {
+      transform: scaleY(1);
+    }
+
+    .week-label {
+      padding-bottom: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .records-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .record-item {
+      min-height: 170px;
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .record-label {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .record-item strong {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(22px, 2.4vw, 32px);
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+    }
+
+    .record-item small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .play-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 28px 0 0;
+    }
+
+    .play-total strong {
+      font-family: var(--display);
+      font-size: clamp(46px, 6vw, 78px);
+      line-height: 1;
+      letter-spacing: -0.065em;
+    }
+
+    .play-total p {
+      margin: 0;
+      text-align: right;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .play-total p b {
+      color: var(--ink);
+      font-size: 18px;
+    }
+
+    .play-total-note {
+      white-space: nowrap;
+    }
+
+    .play-total-figure {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .play-total-label {
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    .final-slide {
+      text-align: center;
+    }
+
+    .final-slide .slide-inner {
+      max-width: 950px;
+    }
+
+    .final-slide .kicker {
+      justify-content: center;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: clamp(7px, 1.3vw, 14px);
+      margin: 28px 0 32px;
+    }
+
+    .star {
+      width: clamp(22px, 3vw, 36px);
+      aspect-ratio: 1;
+      display: block;
+      background: var(--accent);
+      clip-path: polygon(50% 0, 61% 34%, 98% 35%, 68% 56%, 79% 93%, 50% 72%, 21% 93%, 32% 56%, 2% 35%, 39% 34%);
+      transform: scale(0) rotate(-30deg);
+      transition: transform 0.55s var(--ease);
+    }
+
+    .is-active .star {
+      transform: scale(1) rotate(0);
+    }
+
+    .stars .star:nth-child(2) { transition-delay: 0.08s; }
+    .stars .star:nth-child(3) { transition-delay: 0.16s; }
+    .stars .star:nth-child(4) { transition-delay: 0.24s; }
+    .stars .star:nth-child(5) { transition-delay: 0.32s; }
+    .stars .star:nth-child(6) { transition-delay: 0.4s; }
+    .stars .star:nth-child(7) { transition-delay: 0.48s; }
+
+    .final-song {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(72px, 12vw, 156px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.08em;
+    }
+
+    .final-label {
+      margin: 20px 0 36px;
+      color: var(--muted);
+      font-size: 15px;
+      letter-spacing: 0.4em;
+    }
+
+    .final-message {
+      margin: 0 auto 36px;
+      font-family: var(--serif);
+      font-size: clamp(24px, 3.4vw, 42px);
+      line-height: 1.5;
+    }
+
+    .final-actions {
+      justify-content: center;
+    }
+
+    .source-note {
+      max-width: 760px;
+      margin: 40px auto 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .chapter-nav {
+      position: fixed;
+      z-index: 25;
+      top: 50%;
+      right: clamp(12px, 2.3vw, 36px);
+      display: grid;
+      gap: 10px;
+      transform: translateY(-50%);
+    }
+
+    .chapter-dot {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .chapter-dot::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--muted);
+      transition: height 0.3s var(--ease), background 0.3s ease;
+    }
+
+    .chapter-dot:hover::after {
+      background: var(--ink);
+    }
+
+    .chapter-dot[aria-current="step"]::after {
+      height: 24px;
+      background: var(--ink);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 25;
+      left: clamp(20px, 4vw, 64px);
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-arrow {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--bg) 76%, transparent);
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      font-family: var(--display);
+      font-size: 18px;
+      transition: transform 0.25s var(--ease), opacity 0.25s ease;
+    }
+
+    .nav-arrow:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .nav-arrow:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .chapter-count {
+      min-width: 66px;
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .swipe-hint {
+      position: fixed;
+      z-index: 20;
+      right: clamp(20px, 4vw, 64px);
+      bottom: 32px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 60;
+      left: 50%;
+      bottom: 86px;
+      max-width: min(520px, calc(100vw - 40px));
+      padding: 13px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--bg);
+      background: var(--ink);
+      box-shadow: 0 14px 40px var(--shadow);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 900px) {
+      .slide {
+        padding-inline: 32px;
+      }
+
+      .cover-grid,
+      .song-layout,
+      .artist-layout,
+      .scene-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-grid {
+        gap: 24px;
+      }
+
+      .record-visual {
+        position: relative;
+        right: auto;
+        top: auto;
+        min-height: 260px;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .record {
+        width: 220px;
+      }
+
+      .orbit-note {
+        display: none;
+      }
+
+      .cover-copy {
+        position: relative;
+        z-index: 2;
+      }
+
+      .artist-layout {
+        gap: 40px;
+      }
+
+      .big-number {
+        font-size: 110px;
+      }
+
+      .big-number-label {
+        margin: 16px 0 20px;
+      }
+
+      .donut-wrap {
+        grid-template-columns: 220px 1fr;
+      }
+
+      .donut {
+        width: 220px;
+      }
+
+      .scene-layout {
+        gap: 50px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 14px 16px;
+      }
+
+      .brand-text,
+      .music-label,
+      .swipe-hint {
+        display: none;
+      }
+
+      .music-button {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .slide {
+        padding: 84px 20px 82px;
+      }
+
+      .slide::after {
+        width: 90vw;
+        height: 90vw;
+      }
+
+      h2 {
+        font-size: clamp(36px, 11vw, 52px);
+      }
+
+      .section-intro {
+        margin-bottom: 26px;
+        font-size: 14px;
+      }
+
+      .cover-year {
+        font-size: 90px;
+      }
+
+      .cover-title {
+        max-width: 320px;
+        font-size: 44px;
+      }
+
+      .cover-subtitle {
+        font-size: 14px;
+      }
+
+      .cover-quote {
+        max-width: 330px;
+        font-size: 14px;
+      }
+
+      .record-visual {
+        min-height: 220px;
+      }
+
+      .record {
+        width: 190px;
+      }
+
+      .cover-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-top: 26px;
+      }
+
+      .stat-number {
+        font-size: 30px;
+      }
+
+      .comparison-head {
+        display: block;
+      }
+
+      .multiplier {
+        margin-top: 30px;
+        font-size: 96px;
+      }
+
+      .comparison-list {
+        margin-top: 34px;
+        gap: 24px;
+      }
+
+      .comparison-row {
+        grid-template-columns: 76px 1fr 72px;
+        gap: 12px;
+      }
+
+      .comparison-label {
+        font-size: 12px;
+      }
+
+      .comparison-values strong {
+        font-size: 22px;
+      }
+
+      .comparison-values small {
+        font-size: 10px;
+      }
+
+      .song-layout {
+        gap: 28px;
+      }
+
+      .top-song {
+        min-height: 220px;
+        padding: 24px;
+      }
+
+      .top-song h3 {
+        margin: 32px 0 14px;
+        font-size: 52px;
+      }
+
+      .rank-item {
+        grid-template-columns: 24px 70px 1fr 40px;
+        gap: 9px;
+      }
+
+      .rank-name,
+      .rank-count {
+        font-size: 12px;
+      }
+
+      .artist-layout {
+        gap: 30px;
+      }
+
+      .big-number {
+        font-size: 92px;
+      }
+
+      .artist-note {
+        display: none;
+      }
+
+      .artist-row {
+        grid-template-columns: 74px 1fr 42px;
+        gap: 10px;
+      }
+
+      .artist-list {
+        gap: 13px;
+      }
+
+      .artist-bar {
+        height: 15px;
+      }
+
+      .month-chart {
+        height: 330px;
+        gap: 5px;
+        padding-inline: 0;
+      }
+
+      .month-value {
+        font-size: 9px;
+      }
+
+      .month-label {
+        font-size: 10px;
+      }
+
+      .month-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .donut-wrap {
+        grid-template-columns: 145px 1fr;
+        gap: 18px;
+      }
+
+      .donut {
+        width: 145px;
+      }
+
+      .donut-center strong {
+        font-size: 26px;
+      }
+
+      .scene-legend {
+        gap: 8px;
+      }
+
+      .scene-legend li {
+        font-size: 11px;
+      }
+
+      .week-chart {
+        height: 230px;
+        gap: 7px;
+      }
+
+      .records-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .record-item {
+        min-height: 145px;
+        padding: 18px 14px;
+      }
+
+      .record-item strong {
+        font-size: 20px;
+      }
+
+      .play-total {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .play-total p {
+        text-align: left;
+      }
+
+      .final-song {
+        font-size: 72px;
+      }
+
+      .final-label {
+        letter-spacing: 0.25em;
+      }
+
+      .source-note {
+        margin-top: 28px;
+        font-size: 10px;
+      }
+
+      .chapter-nav {
+        right: 3px;
+      }
+
+      .bottom-nav {
+        left: 16px;
+        bottom: 18px;
+      }
+
+      .chapter-count {
+        min-width: 54px;
+      }
+    }
+
+    @media (max-height: 720px) and (min-width: 700px) {
+      .slide {
+        padding-top: 82px;
+        padding-bottom: 66px;
+      }
+
+      h2 {
+        font-size: 48px;
+      }
+
+      .section-intro {
+        margin-bottom: 22px;
+      }
+
+      .record-visual {
+        min-height: 390px;
+      }
+
+      .record {
+        width: 340px;
+      }
+
+      .cover-year {
+        font-size: 104px;
+      }
+
+      .cover-title {
+        font-size: 48px;
+      }
+
+      .cover-stats {
+        margin-top: 22px;
+      }
+
+      .top-song {
+        min-height: 360px;
+      }
+
+      .record-item {
+        min-height: 130px;
+        padding: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#cover">跳转到报告正文</a>
+
+  <header class="topbar" aria-label="报告工具栏">
+    <div class="brand" aria-label="7oz 的音乐现场">
+      <span class="brand-mark">7oz</span>
+      <span class="brand-text">Live Archive · 2026</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="music-button" id="musicToggle" type="button" aria-label="播放别怕变老伴奏" aria-pressed="false">
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="music-label" id="musicLabel">播放配乐</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="report" tabindex="-1">
+    <section class="slide is-active" id="cover" data-title="封面" aria-labelledby="coverTitle">
+      <div class="slide-inner cover-grid">
+        <div class="cover-copy">
+          <p class="kicker reveal">7oz 的音乐现场</p>
+          <p class="cover-year reveal">2026</p>
+          <h1 class="cover-title reveal" id="coverTitle">年度演唱报告</h1>
+          <p class="cover-subtitle reveal">柒柒的音乐小世界</p>
+          <p class="cover-quote reveal">谢谢你把这一年唱的这么好听</p>
+          <div class="cover-actions reveal">
+            <button class="primary-button" id="startReport" type="button">开启年度报告</button>
+          </div>
+          <div class="cover-stats reveal" aria-label="年度核心数据">
+            <div><strong class="stat-number" data-count="371">371</strong><span class="stat-label">全年演唱 / 次</span></div>
+            <div><strong class="stat-number" data-count="235">235</strong><span class="stat-label">唱过的歌 / 首</span></div>
+            <div><strong class="stat-number">24:12</strong><span class="stat-label">演唱时长 / 小时</span></div>
+            <div><strong class="stat-number" data-count="66">66</strong><span class="stat-label">有演唱的日子 / 天</span></div>
+          </div>
+        </div>
+        <div class="record-visual reveal">
+          <div class="record">
+            <img class="record-avatar" src="assets/7oz-avatar.webp" alt="7oz 的音乐现场头像">
+          </div>
+          <span class="orbit-note one" aria-hidden="true">每一次开口，都算数</span>
+          <span class="orbit-note two" aria-hidden="true">2027 继续唱</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="比去年更爱唱" aria-labelledby="compareTitle">
+      <div class="slide-inner">
+        <div class="comparison-head">
+          <div>
+            <p class="kicker reveal">Chapter 01 · 同比 2025</p>
+            <h2 class="reveal" id="compareTitle">比去年更爱唱了</h2>
+            <p class="section-intro reveal">多唱了 231 次，多唱了 98 首歌。那些多出来的旋律，把这一年填得更满。</p>
+          </div>
+          <div class="multiplier reveal" aria-label="演唱次数是去年的 2.6 倍">×2.6</div>
+        </div>
+        <div class="comparison-list reveal">
+          <div class="comparison-row">
+            <span class="comparison-label">演唱次数</span>
+            <div class="comparison-track" aria-hidden="true">
+              <span class="comparison-line"><i style="--value: 38%"></i></span>
+              <span class="comparison-line now"><i style="--value: 100%"></i></span>
+            </div>
+            <div class="comparison-values"><strong><span data-count="371">371</span> 次</strong><small>2025 · 140 次</small></div>
+          </div>
+          <div class="comparison-row">
+            <span class="comparison-label">演唱时长</span>
+            <div class="comparison-track" aria-hidden="true">
+              <span class="comparison-line"><i style="--value: 38%"></i></span>
+              <span class="comparison-line now"><i style="--value: 100%"></i></span>
+            </div>
+            <div class="comparison-values"><strong>24h 12m</strong><small>2025 · 9h 09m</small></div>
+          </div>
+          <div class="comparison-row">
+            <span class="comparison-label">不同歌曲</span>
+            <div class="comparison-track" aria-hidden="true">
+              <span class="comparison-line"><i style="--value: 51%"></i></span>
+              <span class="comparison-line now"><i style="--value: 100%"></i></span>
+            </div>
+            <div class="comparison-values"><strong><span data-count="235">235</span> 首</strong><small>2025 · 119 首</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="2026 你最常唱的歌" aria-labelledby="songsTitle">
+      <div class="slide-inner songs-page">
+        <p class="kicker reveal">Chapter 02 · 年度歌单</p>
+        <h2 class="reveal" id="songsTitle">2026 你最常唱的歌</h2>
+        <p class="section-intro reveal">这些旋律，你一遍遍地唱给大家听</p>
+        <ol class="rank-list reveal" aria-label="2026 年最常唱的歌曲，按演唱次数排序">
+          <li class="rank-item"><span class="rank-index">01</span><span class="rank-name">天行九歌</span><span class="rank-bar"><i style="--value: 100%"></i></span><span class="rank-count">7 次</span></li>
+          <li class="rank-item"><span class="rank-index">02</span><span class="rank-name">水为媒</span><span class="rank-bar"><i style="--value: 86%"></i></span><span class="rank-count">6 次</span></li>
+          <li class="rank-item"><span class="rank-index">03</span><span class="rank-name">城外</span><span class="rank-bar"><i style="--value: 86%"></i></span><span class="rank-count">6 次</span></li>
+          <li class="rank-item"><span class="rank-index">04</span><span class="rank-name">风月</span><span class="rank-bar"><i style="--value: 86%"></i></span><span class="rank-count">6 次</span></li>
+          <li class="rank-item"><span class="rank-index">05</span><span class="rank-name">相思错</span><span class="rank-bar"><i style="--value: 86%"></i></span><span class="rank-count">6 次</span></li>
+          <li class="rank-item"><span class="rank-index">06</span><span class="rank-name">不死鸟</span><span class="rank-bar"><i style="--value: 71%"></i></span><span class="rank-count">5 次</span></li>
+          <li class="rank-item"><span class="rank-index">07</span><span class="rank-name">悦神</span><span class="rank-bar"><i style="--value: 71%"></i></span><span class="rank-count">5 次</span></li>
+          <li class="rank-item"><span class="rank-index">08</span><span class="rank-name">愿未央</span><span class="rank-bar"><i style="--value: 71%"></i></span><span class="rank-count">5 次</span></li>
+          <li class="rank-item"><span class="rank-index">09</span><span class="rank-name">半盏月缺</span><span class="rank-bar"><i style="--value: 71%"></i></span><span class="rank-count">5 次</span></li>
+          <li class="rank-item"><span class="rank-index">10</span><span class="rank-name">青玉恋</span><span class="rank-bar"><i style="--value: 57%"></i></span><span class="rank-count">4 次</span></li>
+        </ol>
+        <p class="rank-note reveal">冠军《天行九歌》累计唱了 25.5 分钟 · Top 10 以外还有 225 首</p>
+      </div>
+    </section>
+
+    <section class="slide" data-title="最爱唱哪些歌手的歌" aria-labelledby="artistsTitle">
+      <div class="slide-inner">
+        <header>
+          <p class="kicker reveal">Chapter 03 · 声音宇宙</p>
+          <h2 class="reveal" id="artistsTitle">最爱唱哪些歌手的歌</h2>
+          <p class="section-intro reveal">152 位歌手的作品，被你唱进了 2026</p>
+        </header>
+        <div class="artist-layout">
+          <div>
+            <p class="big-number reveal" data-count="152">152</p>
+            <p class="big-number-label reveal">位歌手</p>
+            <p class="artist-note reveal">礼越的歌你唱了 32 次、9 首，占全年 9%。还有 81 位歌手的歌只唱过一次。</p>
+          </div>
+          <div class="artist-list reveal" aria-label="年度演唱歌手排行">
+            <div class="artist-row"><span class="artist-name">礼越</span><span class="artist-bar"><i style="--value: 100%"></i></span><span class="artist-count">32 次</span></div>
+            <div class="artist-row"><span class="artist-name">郑润泽</span><span class="artist-bar"><i style="--value: 69%"></i></span><span class="artist-count">22 次</span></div>
+            <div class="artist-row"><span class="artist-name">霍尊</span><span class="artist-bar"><i style="--value: 41%"></i></span><span class="artist-count">13 次</span></div>
+            <div class="artist-row"><span class="artist-name">许嵩</span><span class="artist-bar"><i style="--value: 28%"></i></span><span class="artist-count">9 次</span></div>
+            <div class="artist-row"><span class="artist-name">李荣浩</span><span class="artist-bar"><i style="--value: 19%"></i></span><span class="artist-count">6 次</span></div>
+            <div class="artist-row"><span class="artist-name">慕寒</span><span class="artist-bar"><i style="--value: 19%"></i></span><span class="artist-count">6 次</span></div>
+            <div class="artist-row"><span class="artist-name">黄龄</span><span class="artist-bar"><i style="--value: 19%"></i></span><span class="artist-count">6 次</span></div>
+            <div class="artist-row"><span class="artist-name">KBShinya</span><span class="artist-bar"><i style="--value: 16%"></i></span><span class="artist-count">5 次</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="哪个月最爱唱" aria-labelledby="monthsTitle">
+      <div class="slide-inner">
+        <p class="kicker reveal">Chapter 04 · 时间刻度</p>
+        <h2 class="reveal" id="monthsTitle">哪个月最爱唱</h2>
+        <p class="section-intro reveal">金秋是你的黄金档：10 月和 11 月唱掉了全年六成</p>
+        <div class="month-chart reveal" role="img" aria-label="1 月 0 首，2 月 32 首，3 月 1 首，4 月 1 首，5 月 31 首，6 月 18 首，7 月 11 首，8 月 1 首，9 月 33 首，10 月 124 首，11 月 105 首，12 月 14 首">
+          <div class="month-item"><span class="month-value">0</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 1%"></i></span><span class="month-label">1月</span></div>
+          <div class="month-item"><span class="month-value">32</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 26%"></i></span><span class="month-label">2月</span></div>
+          <div class="month-item"><span class="month-value">1</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 2%"></i></span><span class="month-label">3月</span></div>
+          <div class="month-item"><span class="month-value">1</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 2%"></i></span><span class="month-label">4月</span></div>
+          <div class="month-item"><span class="month-value">31</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 25%"></i></span><span class="month-label">5月</span></div>
+          <div class="month-item"><span class="month-value">18</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 15%"></i></span><span class="month-label">6月</span></div>
+          <div class="month-item"><span class="month-value">11</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 9%"></i></span><span class="month-label">7月</span></div>
+          <div class="month-item"><span class="month-value">1</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 2%"></i></span><span class="month-label">8月</span></div>
+          <div class="month-item"><span class="month-value">33</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 27%"></i></span><span class="month-label">9月</span></div>
+          <div class="month-item highlight"><span class="month-value">124</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 100%"></i></span><span class="month-label">10月</span></div>
+          <div class="month-item highlight"><span class="month-value">105</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 85%"></i></span><span class="month-label">11月</span></div>
+          <div class="month-item"><span class="month-value">14</span><span class="month-bar-wrap"><i class="month-bar" style="--height: 11%"></i></span><span class="month-label">12月</span></div>
+        </div>
+        <p class="month-summary reveal"><strong>229 首</strong><span>10 月 124 首 + 11 月 105 首 · 占全年 62%</span></p>
+      </div>
+    </section>
+
+    <section class="slide" data-title="你在哪里唱歌" aria-labelledby="scenesTitle">
+      <div class="slide-inner">
+        <p class="kicker reveal">Chapter 05 · 你的现场</p>
+        <h2 class="reveal" id="scenesTitle">你在哪里唱歌</h2>
+        <p class="section-intro reveal">个播是你的主舞台，屿声和暴富是常去的音乐房</p>
+        <div class="scene-layout">
+          <div class="donut-wrap reveal">
+            <div class="donut" role="img" aria-label="演唱场景：个播 61%，屿声 18%，暴富 15%，好声音 3%，游戏个播 1%，自录 1%，其他 1%">
+              <span class="donut-center"><strong>61%</strong><span>个播</span></span>
+            </div>
+            <ul class="scene-legend">
+              <li><span>个播</span><span>61%</span></li>
+              <li><span>屿声</span><span>18%</span></li>
+              <li><span>暴富</span><span>15%</span></li>
+              <li><span>好声音</span><span>3%</span></li>
+              <li><span>游戏个播</span><span>1%</span></li>
+              <li><span>自录</span><span>1%</span></li>
+              <li><span>其他</span><span>1%</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="一周里哪天最想唱" aria-labelledby="weekTitle">
+      <div class="slide-inner week-page">
+        <p class="kicker reveal">Chapter 06 · 每周节拍</p>
+        <h2 class="reveal" id="weekTitle">一周里哪天最想唱</h2>
+        <p class="section-intro reveal">周五、周日是你的固定“营业日”</p>
+        <div class="week-chart reveal" role="img" aria-label="每周演唱次数：周一 36，周二 50，周三 40，周四 38，周五 77，周六 34，周日 96">
+          <div class="week-item"><span class="week-value">36</span><span class="week-bar-wrap"><i class="week-bar" style="--height: 38%"></i></span><span class="week-label">一</span></div>
+          <div class="week-item"><span class="week-value">50</span><span class="week-bar-wrap"><i class="week-bar" style="--height: 52%"></i></span><span class="week-label">二</span></div>
+          <div class="week-item"><span class="week-value">40</span><span class="week-bar-wrap"><i class="week-bar" style="--height: 42%"></i></span><span class="week-label">三</span></div>
+          <div class="week-item"><span class="week-value">38</span><span class="week-bar-wrap"><i class="week-bar" style="--height: 40%"></i></span><span class="week-label">四</span></div>
+          <div class="week-item highlight"><span class="week-value">77</span><span class="week-bar-wrap"><i class="week-bar" style="--height: 80%"></i></span><span class="week-label">五</span></div>
+          <div class="week-item"><span class="week-value">34</span><span class="week-bar-wrap"><i class="week-bar" style="--height: 35%"></i></span><span class="week-label">六</span></div>
+          <div class="week-item highlight"><span class="week-value">96</span><span class="week-bar-wrap"><i class="week-bar" style="--height: 100%"></i></span><span class="week-label">日</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="年度小纪录" aria-labelledby="recordsTitle">
+      <div class="slide-inner">
+        <p class="kicker reveal">Chapter 07 · 节目单背面</p>
+        <h2 class="reveal" id="recordsTitle">年度小纪录</h2>
+        <p class="section-intro reveal">藏在节目列表里的小细节</p>
+        <div class="records-grid reveal">
+          <article class="record-item"><span class="record-label">最长的一首</span><strong>《霁夜茶》</strong><small>6.87 分钟 · 05-10</small></article>
+          <article class="record-item"><span class="record-label">最短的一首</span><strong>《昨夜风今宵月》</strong><small>2.04 分钟 · 11-17</small></article>
+          <article class="record-item"><span class="record-label">单日唱最多</span><strong>06 月 21 日</strong><small>一口气 18 首</small></article>
+          <article class="record-item"><span class="record-label">最长连唱</span><strong>连续 19 天</strong><small>每天都有新录音</small></article>
+          <article class="record-item"><span class="record-label">亲手自录</span><strong>106 次录音</strong><small>占全部演唱 29%</small></article>
+          <article class="record-item"><span class="record-label">只唱过一次的歌</span><strong>160 首</strong><small>每一首都是新鲜尝试</small></article>
+        </div>
+        <div class="play-total reveal">
+          <div class="play-total-figure">
+            <span class="play-total-label">2026 节目累计播放</span>
+            <strong><span data-count="21371">21,371</span> 次</strong>
+          </div>
+          <p class="play-total-note">最受欢迎：<b>折枝花满衣</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide final-slide" data-title="年度之歌" aria-labelledby="finalTitle">
+      <div class="slide-inner">
+        <p class="kicker reveal">年度关键词</p>
+        <div class="stars reveal" aria-label="七星年度之歌">
+          <i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i>
+        </div>
+        <h2 class="final-song reveal" id="finalTitle">天行九歌</h2>
+        <p class="final-label reveal">年 度 之 歌</p>
+        <p class="final-message reveal">2027，也要继续唱下去呀</p>
+        <div class="final-actions reveal">
+          <button class="primary-button" id="saveCard" type="button">保存我的年度卡片</button>
+          <button class="secondary-button" id="replayReport" type="button">再听一遍这一年</button>
+        </div>
+        <p class="source-note reveal">数据来源：网易云音乐播客《7oz的音乐现场》全部 515 期节目。统计日期：2026 年 02 月 03 日至 12 月 15 日；播放次数仅供参考。报告生成于 2026-12-17。</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="chapter-nav" id="chapterNav" aria-label="报告章节"></nav>
+
+  <div class="bottom-nav" aria-label="翻页控制">
+    <button class="nav-arrow" id="prevSlide" type="button" aria-label="上一页" disabled>↑</button>
+    <span class="chapter-count" id="chapterCount" aria-live="polite">01 / 09</span>
+    <button class="nav-arrow" id="nextSlide" type="button" aria-label="下一页">↓</button>
+  </div>
+  <span class="swipe-hint" id="swipeHint">SCROLL · SWIPE · ARROW KEYS</span>
+
+  <audio id="bgm" loop autoplay preload="auto" src="assets/biepa-bianlao-instrumental.m4a"></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="cardCanvas" width="1080" height="1440" hidden></canvas>
+
+  <script>
+    (() => {
+      const report = document.getElementById("report");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const dotsNav = document.getElementById("chapterNav");
+      const prevButton = document.getElementById("prevSlide");
+      const nextButton = document.getElementById("nextSlide");
+      const chapterCount = document.getElementById("chapterCount");
+      const swipeHint = document.getElementById("swipeHint");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let currentSlide = 0;
+      let toastTimer;
+
+      slides.forEach((slide, index) => {
+        const button = document.createElement("button");
+        button.className = "chapter-dot";
+        button.type = "button";
+        button.setAttribute("aria-label", `前往第 ${index + 1} 页：${slide.dataset.title}`);
+        if (index === 0) button.setAttribute("aria-current", "step");
+        button.addEventListener("click", () => goToSlide(index));
+        dotsNav.appendChild(button);
+      });
+
+      const dots = Array.from(dotsNav.children);
+
+      function goToSlide(index) {
+        const target = Math.max(0, Math.min(index, slides.length - 1));
+        report.scrollTo({
+          top: slides[target].offsetTop,
+          behavior: reduceMotion ? "auto" : "smooth"
+        });
+      }
+
+      function updateNavigation(index) {
+        currentSlide = index;
+        dots.forEach((dot, dotIndex) => {
+          if (dotIndex === index) dot.setAttribute("aria-current", "step");
+          else dot.removeAttribute("aria-current");
+        });
+        prevButton.disabled = index === 0;
+        nextButton.disabled = index === slides.length - 1;
+        chapterCount.textContent = `${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+        swipeHint.style.opacity = index === 0 ? "1" : "0";
+      }
+
+      const slideObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const index = slides.indexOf(entry.target);
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-active");
+            updateNavigation(index);
+          } else if (entry.intersectionRatio < 0.15) {
+            entry.target.classList.remove("is-active");
+          }
+        });
+      }, { root: report, threshold: [0.15, 0.55] });
+
+      slides.forEach((slide) => slideObserver.observe(slide));
+
+      prevButton.addEventListener("click", () => goToSlide(currentSlide - 1));
+      nextButton.addEventListener("click", () => goToSlide(currentSlide + 1));
+      document.getElementById("startReport").addEventListener("click", () => goToSlide(1));
+      document.getElementById("replayReport").addEventListener("click", () => goToSlide(0));
+
+      document.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const tag = document.activeElement.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (["ArrowDown", "PageDown"].includes(event.key)) {
+          event.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (["ArrowUp", "PageUp"].includes(event.key)) {
+          event.preventDefault();
+          goToSlide(currentSlide - 1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          goToSlide(0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          goToSlide(slides.length - 1);
+        } else if (event.key === " " && tag !== "BUTTON") {
+          event.preventDefault();
+          goToSlide(currentSlide + 1);
+        }
+      });
+
+      function animateNumber(element) {
+        if (element.dataset.animated === "true") return;
+        element.dataset.animated = "true";
+        const target = Number(element.dataset.count);
+        if (!Number.isFinite(target) || reduceMotion) {
+          element.textContent = target.toLocaleString("zh-CN");
+          return;
+        }
+        const duration = 1100;
+        const start = performance.now();
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          element.textContent = Math.round(target * eased).toLocaleString("zh-CN");
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      const numberObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) animateNumber(entry.target);
+        });
+      }, { root: report, threshold: 0.6 });
+
+      document.querySelectorAll("[data-count]").forEach((element) => numberObserver.observe(element));
+
+      const toast = document.getElementById("toast");
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("show");
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+      }
+
+      const audio = document.getElementById("bgm");
+      const musicToggle = document.getElementById("musicToggle");
+      const musicLabel = document.getElementById("musicLabel");
+      let waitingForGesture = false;
+      audio.volume = 0.12;
+
+      function updateMusicState() {
+        const playing = !audio.paused && !audio.ended;
+        musicToggle.setAttribute("aria-pressed", String(playing));
+        musicToggle.setAttribute("aria-label", playing ? "暂停别怕变老伴奏" : "播放别怕变老伴奏");
+        musicLabel.textContent = playing ? "轻音播放中" : "播放配乐";
+      }
+
+      async function startPlayback() {
+        try {
+          await audio.play();
+          waitingForGesture = false;
+        } catch (error) {
+          if (error.name === "NotAllowedError") {
+            waitingForGesture = true;
+            showToast("浏览器拦截了自动播放，轻触页面任意位置即可开启轻音伴奏");
+          }
+        }
+      }
+
+      function toggleMusic() {
+        if (!audio.paused) audio.pause();
+        else startPlayback();
+      }
+
+      function resumeAfterGesture(event) {
+        if (!waitingForGesture) return;
+        if (event.target.closest("#musicToggle")) return;
+        startPlayback();
+      }
+
+      musicToggle.addEventListener("click", toggleMusic);
+      document.addEventListener("pointerdown", resumeAfterGesture);
+      document.addEventListener("keydown", resumeAfterGesture);
+      startPlayback();
+
+      document.getElementById("saveCard").addEventListener("click", () => {
+        const canvas = document.getElementById("cardCanvas");
+        const context = canvas.getContext("2d");
+        const background = "#efecf8";
+        const foreground = "#4e495b";
+        const muted = "#807a8d";
+        const accent = "#a495c8";
+
+        context.fillStyle = background;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.strokeStyle = "rgba(78,73,91,0.12)";
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(960, 150, 220, 0, Math.PI * 2);
+        context.stroke();
+        context.beginPath();
+        context.arc(960, 150, 160, 0, Math.PI * 2);
+        context.stroke();
+
+        context.fillStyle = foreground;
+        context.font = "800 28px 'PingFang SC', sans-serif";
+        context.fillText("7oz LIVE ARCHIVE · 2026", 76, 92);
+        context.font = "900 178px 'Avenir Next', 'PingFang SC', sans-serif";
+        context.fillText("2026", 68, 280);
+        context.font = "900 76px 'PingFang SC', sans-serif";
+        context.fillText("年度演唱报告", 76, 382);
+        context.fillStyle = muted;
+        context.font = "30px 'Songti SC', serif";
+        context.fillText("柒柒的音乐小世界", 80, 442);
+
+        const stats = [
+          ["371", "全年演唱 / 次"],
+          ["235", "唱过的歌 / 首"],
+          ["24:12", "演唱时长 / 小时"],
+          ["66", "有演唱的日子 / 天"]
+        ];
+        stats.forEach((stat, index) => {
+          const x = 80 + (index % 2) * 480;
+          const y = 590 + Math.floor(index / 2) * 190;
+          context.fillStyle = foreground;
+          context.font = "900 82px 'Avenir Next', 'PingFang SC', sans-serif";
+          context.fillText(stat[0], x, y);
+          context.fillStyle = muted;
+          context.font = "26px 'PingFang SC', sans-serif";
+          context.fillText(stat[1], x, y + 48);
+        });
+
+        context.strokeStyle = muted;
+        context.lineWidth = 2;
+        context.beginPath();
+        context.moveTo(80, 950);
+        context.lineTo(1000, 950);
+        context.stroke();
+        context.fillStyle = muted;
+        context.font = "700 24px 'PingFang SC', sans-serif";
+        context.fillText("年度之歌 · SONG OF THE YEAR", 80, 1020);
+        context.fillStyle = foreground;
+        context.font = "900 112px 'Songti SC', serif";
+        context.fillText("天行九歌", 74, 1160);
+        context.fillStyle = accent;
+        context.font = "900 44px 'PingFang SC', sans-serif";
+        context.fillText("7 次演唱 · 25.5 分钟", 80, 1230);
+        context.fillStyle = foreground;
+        context.font = "36px 'Songti SC', serif";
+        context.fillText("2027，也要继续唱下去呀", 80, 1340);
+
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            showToast("卡片生成失败，请再试一次");
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "7oz-2026年度演唱报告.png";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("年度卡片已生成，快去保存这份回忆吧");
+        }, "image/png");
+      });
+    })();
+  </script>
+</body>
+</html>
